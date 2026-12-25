@@ -35,7 +35,7 @@ export default function EventCard({ event, onClick }: EventCardProps) {
   return (
     <div
       onClick={onClick}
-      className="flex flex-col h-full transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+      className="flex flex-col h-full transition-all duration-300 hover:-translate-y-1 cursor-pointer max-w-md mx-auto"
       style={{ 
         backgroundColor: 'rgba(36, 26, 90, 0.4)',
         backdropFilter: 'blur(12px)',

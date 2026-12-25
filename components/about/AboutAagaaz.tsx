@@ -12,7 +12,7 @@ export default function AboutAagaaz() {
     <section
       id="about"
       ref={ref}
-      className="relative section-padding overflow-hidden"
+      className="relative section-padding overflow-hidden w-full px-8 sm:px-6 lg:px-8"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(75, 42, 123, 0.95) 50%, var(--color-purple) 100%)',
       }}
@@ -28,10 +28,10 @@ export default function AboutAagaaz() {
       />
 
       {/* Bulletproof Centering Wrapper */}
-      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl relative z-10">
         
         {/* Inner Constraints */}
-        <div className="w-full max-w-5xl flex flex-col items-center">
+        <div className="w-full flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -50,7 +50,7 @@ export default function AboutAagaaz() {
           </motion.div>
 
           <div 
-            className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14"
+            className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-14"
             style={{ marginTop: '4rem' }}
           >
             {/* About AAGAAZ */}
@@ -58,7 +58,7 @@ export default function AboutAagaaz() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="glass-card overflow-hidden w-full group relative flex flex-col h-full"
+              className="glass-card overflow-hidden w-full max-w-xl mx-auto group relative flex flex-col h-full"
             >
               {/* Animated top accent */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#F2C66D] to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
@@ -118,7 +118,7 @@ export default function AboutAagaaz() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="glass-card overflow-hidden w-full group relative flex flex-col h-full"
+              className="glass-card overflow-hidden w-full max-w-xl mx-auto group relative flex flex-col h-full"
             >
               {/* Animated top accent */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#7FE7F0] to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />

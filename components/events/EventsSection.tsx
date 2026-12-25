@@ -58,7 +58,7 @@ export default function EventsSection() {
     <section
       id="events"
       ref={ref}
-      className="relative section-padding overflow-hidden"
+      className="relative section-padding overflow-hidden w-full px-8 sm:px-6 lg:px-8"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
       }}
@@ -73,8 +73,8 @@ export default function EventsSection() {
         style={{ background: 'radial-gradient(circle, rgba(212,168,67,0.06), transparent)', filter: 'blur(100px)' }}
       />
 
-      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
-        <div className="w-full max-w-7xl flex flex-col items-center">
+      <div className="mx-auto w-full max-w-7xl relative z-10">
+        <div className="w-full flex flex-col items-center">
           {/* Header */}
           <div className="w-full">
             <motion.div
@@ -101,7 +101,7 @@ export default function EventsSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex justify-center gap-3 md:gap-4 mb-12"
+              className="flex justify-center gap-3 md:gap-4 mb-12 flex-wrap"
             >
               {(["FLAGSHIP", "II", "I"] as LevelTab[]).map((level) => {
                 const count = level === "FLAGSHIP" ? levelCounts.FLAGSHIP : level === "II" ? levelCounts["Level II"] : levelCounts["Level I"];
@@ -143,9 +143,9 @@ export default function EventsSection() {
           {/* Event Grid */}
           {filteredEvents.length > 0 ? (
             <div
-              className="w-full grid gap-6 lg:gap-8"
+              className="w-full grid gap-4 sm:gap-6 lg:gap-8"
               style={{
-                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 340px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
               }}
             >
               {filteredEvents.map((event, index) => (
