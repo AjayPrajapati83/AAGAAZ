@@ -100,6 +100,11 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
+    
+    // When closing via close button, replace the current history state
+    // so the back button press is consumed
+    window.history.replaceState(null, '', window.location.href);
+    
     setTimeout(() => onClose(), 200);
   };
 
