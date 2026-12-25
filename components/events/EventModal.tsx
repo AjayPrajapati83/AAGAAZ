@@ -51,13 +51,21 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       document.body.style.overflow = 'hidden';
       document.body.style.width = '100%';
       
-      // Push history state when modal opens
+      // Push a state to history when modal opens
       window.history.pushState({ modalOpen: true }, '');
       
       // Trigger animation
       setTimeout(() => setIsVisible(true), 10);
       
+      // Handle back button
+      const handlePopState = (e: PopStateEvent) => {
+        handleClose();
+      };
+      
+      window.addEventListener('popstate', handlePopState);
+      
       return () => {
+        window.removeEventListener('popstate', handlePopState);
         document.body.style.position = '';
         document.body.style.top = '';
         document.body.style.left = '';
@@ -68,23 +76,6 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       };
     }
   }, [isOpen]);
-
-  // Handle browser back button
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handlePopState = () => {
-      // Close modal when back button is pressed - directly, without replaceState
-      setIsVisible(false);
-      setTimeout(() => onClose(), 200);
-    };
-
-    window.addEventListener('popstate', handlePopState);
-    
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-    };
-  }, [isOpen, onClose]);
 
   // Close on Escape
   useEffect(() => {
@@ -101,6 +92,12 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
+    
+    // Remove the history entry if it exists
+    if (window.history.state?.modalOpen) {
+      window.history.back();
+    }
+    
     setTimeout(() => onClose(), 200);
   };
 
