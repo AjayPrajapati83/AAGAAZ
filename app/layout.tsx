@@ -23,12 +23,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AAGAAZ 2026-27 | MAYANAGARI - A World Beyond Imagination",
+  title: "AAGAAZ 2026-27",
   description: "Join AAGAAZ 2026-27, a two-day inter-collegiate fest at Lords Universal College, Mumbai. 30-31 January 2027. Experience MAYANAGARI - A World Beyond Imagination with 80+ colleges participating.",
   keywords: ["AAGAAZ", "MAYANAGARI", "Lords Universal College", "Inter-collegiate fest", "Mumbai", "College fest", "2027"],
   icons: {
-    icon: '/images/aagaaz-logo-white.png',
-    apple: '/images/aagaaz-logo-white.png',
+    icon: [
+      { url: '/aagaaz-logo-favicon.png' },
+      { url: '/aagaaz-logo-favicon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/aagaaz-logo-favicon.png', sizes: '16x16', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/aagaaz-logo-favicon.png' },
+    ],
+    shortcut: '/aagaaz-logo-favicon.png',
   },
   openGraph: {
     title: "AAGAAZ 2026-27 | MAYANAGARI",
@@ -44,6 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cinzelDecorative.variable} ${cinzel.variable} ${inter.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="icon" href="/aagaaz-logo-favicon.png" type="image/png" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
