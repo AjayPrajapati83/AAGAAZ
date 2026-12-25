@@ -38,7 +38,7 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
   const registrationUrl = event.formUrl || REGISTRATION_FORM_URL;
   const isRegistrationOpen = !!registrationUrl;
 
-  // Body scroll lock and back button handling
+  // Body scroll lock
   useEffect(() => {
     if (isOpen) {
       scrollPositionRef.current = window.pageYOffset || document.documentElement.scrollTop;
@@ -51,29 +51,13 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       document.body.style.overflow = 'hidden';
       document.body.style.width = '100%';
       
-      // Push a dummy state to history when modal opens
-      window.history.pushState({ modalOpen: true }, '', window.location.href);
+      // Push history state when modal opens
+      window.history.pushState({ modalOpen: true }, '');
       
       // Trigger animation
       setTimeout(() => setIsVisible(true), 10);
       
-      // Handle back button - just close the modal
-      const handlePopState = () => {
-        // Just close the modal, stay on the page
-        setIsVisible(false);
-        setTimeout(() => onClose(), 200);
-      };
-      
-      window.addEventListener('popstate', handlePopState);
-      
       return () => {
-        window.removeEventListener('popstate', handlePopState);
-        
-        // Clean up the history entry if modal is still open
-        if (window.history.state?.modalOpen) {
-          window.history.back();
-        }
-        
         document.body.style.position = '';
         document.body.style.top = '';
         document.body.style.left = '';
@@ -83,6 +67,22 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
         window.scrollTo(0, scrollPositionRef.current);
       };
     }
+  }, [isOpen]);
+
+  // Handle browser back button
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePopState = () => {
+      // Close modal when back button is pressed
+      handleClose();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, [isOpen, onClose]);
 
   // Close on Escape
@@ -100,13 +100,7 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
-    
-    // Push forward to cancel out the history entry
-    window.history.pushState({ modalOpen: false }, '', window.location.href);
-    
-    setTimeout(() => {
-      onClose();
-    }, 200);
+    setTimeout(() => onClose(), 200);
   };
 
   const handleRegister = () => {
