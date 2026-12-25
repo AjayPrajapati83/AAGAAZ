@@ -74,8 +74,9 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
     if (!isOpen) return;
 
     const handlePopState = () => {
-      // Close modal when back button is pressed
-      handleClose();
+      // Close modal when back button is pressed - directly, without replaceState
+      setIsVisible(false);
+      setTimeout(() => onClose(), 200);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -100,11 +101,6 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
-    
-    // When closing via close button, replace the current history state
-    // so the back button press is consumed
-    window.history.replaceState(null, '', window.location.href);
-    
     setTimeout(() => onClose(), 200);
   };
 
