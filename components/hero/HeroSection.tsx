@@ -9,19 +9,6 @@ import Countdown from "./Countdown";
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Detect mobile device
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -41,37 +28,31 @@ export default function HeroSection() {
     <section
       id="hero"
       className="relative h-[100svh] w-full overflow-hidden flex items-center justify-center"
-      style={{ padding: 0, margin: 0 }}
     >
       {/* Video Background */}
-      <div className="absolute inset-0 z-0" style={{ width: '100vw', height: '100vh', left: 0, top: 0, right: 0, bottom: 0 }}>
+      <div className="absolute inset-0 z-0">
         <video
           ref={videoRef}
-          src={isMobile ? "/video/hero_bg_mobile.mp4" : "/video/hero_bg.mp4"}
+          src="/video/hero_bg.mp4"
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
           className="w-full h-full object-cover"
           style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
+            animation: videoLoaded ? "slowZoom 30s ease-in-out infinite alternate" : "none",
           }}
         />
         
         {/* Dark gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#100C2E]/70 via-[#100C2E]/50 to-[#100C2E]/90" />
         
-        {/* Mist layer - Desktop only */}
-        {!isMobile && (
-          <div className="absolute inset-0 bg-gradient-to-t from-[#241A5A]/40 via-transparent to-transparent opacity-60 animate-pulse" style={{ animationDuration: "8s" }} />
-        )}
+        {/* Mist layer */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#241A5A]/40 via-transparent to-transparent opacity-60 animate-pulse" style={{ animationDuration: "8s" }} />
       </div>
 
       {/* Floating particles */}
-      {!isMobile && <ParticleCanvas />}
+      <ParticleCanvas />
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 max-w-6xl mx-auto flex flex-col items-center">
@@ -86,45 +67,51 @@ export default function HeroSection() {
         </motion.p>
 
         {/* Logos Container */}
-        <div className="flex flex-row items-center justify-center gap-4 md:gap-12">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12 mb-12 md:mb-16">
           {/* AAGAAZ Logo */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
+            initial={{ opacity: 0, scale: 0.8, x: -20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ delay: 0.7, duration: 0.8 }}
             className="relative"
+            style={{
+              filter: "drop-shadow(0 0 40px rgba(242, 198, 109, 0.5))",
+            }}
           >
             <Image
               src="/images/aagaaz-logo-white.png"
               alt="AAGAAZ"
               width={280}
               height={112}
-              className="w-[140px] md:w-[280px] h-auto"
+              className="w-[180px] md:w-[280px] h-auto"
               priority
             />
           </motion.div>
 
-          {/* Divider - Vertical line for both mobile and desktop */}
+          {/* Divider (desktop only) */}
           <motion.div
             initial={{ opacity: 0, scaleY: 0 }}
             animate={{ opacity: 1, scaleY: 1 }}
             transition={{ delay: 0.9, duration: 0.6 }}
-            className="w-[2px] h-20 md:h-32 bg-gradient-to-b from-transparent via-[#F2C66D] to-transparent"
+            className="hidden md:block w-[2px] h-32 bg-gradient-to-b from-transparent via-[#F2C66D] to-transparent"
           />
 
           {/* MAYANAGARI Logo */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.6 }}
+            initial={{ opacity: 0, scale: 0.8, x: 20 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ delay: 0.9, duration: 0.8 }}
             className="relative"
+            style={{
+              filter: "drop-shadow(0 0 40px rgba(127, 231, 240, 0.4))",
+            }}
           >
             <Image
               src="/images/mayanagari-logo.png"
               alt="MAYANAGARI - A World Beyond Imagination"
               width={320}
               height={128}
-              className="w-[160px] md:w-[320px] h-auto"
+              className="w-[200px] md:w-[320px] h-auto"
               priority
             />
           </motion.div>
@@ -140,10 +127,18 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.1 }}
-          style={{ marginTop: '4rem', marginBottom: '3.125rem' }}
+          style={{ marginBottom: '3.125rem' }}
         >
-          <p className="text-xl md:text-3xl font-[family-name:var(--font-heading)] font-bold tracking-wide text-[#F2C66D]">
-            30<sup className="text-sm md:text-lg">th</sup> &amp; 31<sup className="text-sm md:text-lg">st</sup> January 2027
+          <p className="text-xl md:text-3xl font-[family-name:var(--font-heading)] font-bold tracking-wide">
+            <span 
+              className="bg-gradient-to-r from-[#F2C66D] via-white to-[#7FE7F0] bg-clip-text text-transparent animate-gradient"
+              style={{ 
+                backgroundSize: '200% 200%',
+                textShadow: '0 0 30px rgba(242, 198, 109, 0.6), 0 0 60px rgba(127, 231, 240, 0.4)'
+              }}
+            >
+              30<sup className="text-sm md:text-lg">th</sup> &amp; 31<sup className="text-sm md:text-lg">st</sup> January 2027
+            </span>
           </p>
         </motion.div>
 
@@ -188,6 +183,15 @@ export default function HeroSection() {
       </motion.div>
 
       <style jsx>{`
+        @keyframes slowZoom {
+          0% {
+            transform: scale(1);
+          }
+          100% {
+            transform: scale(1.1);
+          }
+        }
+
         @keyframes gradient {
           0%, 100% {
             background-position: 0% 50%;
@@ -195,6 +199,10 @@ export default function HeroSection() {
           50% {
             background-position: 100% 50%;
           }
+        }
+
+        .animate-gradient {
+          animation: gradient 3s ease infinite;
         }
       `}</style>
     </section>

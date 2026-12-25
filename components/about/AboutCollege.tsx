@@ -11,7 +11,7 @@ export default function AboutCollege() {
   return (
     <section
       ref={ref}
-      className="relative section-padding overflow-hidden w-full px-8 sm:px-6 lg:px-8"
+      className="relative section-padding overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
       }}
@@ -27,10 +27,10 @@ export default function AboutCollege() {
       />
 
       {/* Bulletproof Centering Wrapper */}
-      <div className="mx-auto w-full max-w-6xl relative z-10">
+      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
         
         {/* Inner Constraints */}
-        <div className="w-full flex flex-col items-center">
+        <div className="w-full max-w-5xl flex flex-col items-center">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -50,7 +50,7 @@ export default function AboutCollege() {
           </motion.div>
 
           <div 
-            className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-14"
+            className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14"
             style={{ marginTop: '4rem' }}
           >
             {/* Vision */}
@@ -58,7 +58,7 @@ export default function AboutCollege() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="glass-card overflow-hidden w-full max-w-xl mx-auto group relative flex flex-col h-full"
+              className="glass-card overflow-hidden w-full group relative flex flex-col h-full"
             >
               {/* Animated top accent */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#7FE7F0] to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />
@@ -95,7 +95,7 @@ export default function AboutCollege() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="glass-card overflow-hidden w-full max-w-xl mx-auto group relative flex flex-col h-full"
+              className="glass-card overflow-hidden w-full group relative flex flex-col h-full"
             >
               {/* Animated top accent */}
               <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-[#F2C66D] to-transparent opacity-70 group-hover:opacity-100 transition-opacity duration-500" />

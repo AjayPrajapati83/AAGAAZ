@@ -36,19 +36,6 @@
   box-sizing: border-box;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html, body {
-  overflow-x: clip;
-}
-
-img, video {
-  max-width: 100%;
-  height: auto;
-}
-
 html {
   scroll-behavior: smooth;
 }
@@ -137,28 +124,4 @@ body {
 .glass-card:hover {
   transform: translateY(-4px);
   border-color: rgba(242, 198, 109, 0.3);
-}
-
-/* Filter scroll utility - prevents horizontal overflow issues on mobile */
-.filter-scroll {
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-}
-
-.filter-scroll::-webkit-scrollbar {
-  display: none; /* Chrome, Safari */
-}
-
-/* Mobile-specific adjustments */
-@media (max-width: 639px) {
-  .glass-card {
-    border-radius: 1.25rem;
-  }
-  
-  /* Ensure consistent spacing on mobile */
-  .section-padding {
-    padding-left: 0;
-    padding-right: 0;
-  }
 }

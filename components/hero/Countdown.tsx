@@ -66,7 +66,7 @@ export default function Countdown({ targetDate }: { targetDate: string }) {
           className="flex flex-col items-center"
         >
           <div className="relative">
-            <div className="absolute inset-0 bg-[#F2C66D]/10 blur-xl rounded-2xl" style={{ willChange: "auto" }} />
+            <div className="absolute inset-0 bg-[#F2C66D]/10 blur-xl rounded-2xl" />
             <div className="relative bg-[#241A5A]/60 backdrop-blur-sm border border-[#F2C66D]/30 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 md:px-7 md:py-5 min-w-[70px] sm:min-w-[80px] md:min-w-[100px]">
               <span className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#F2C66D] font-[family-name:var(--font-heading)] tabular-nums block">
                 {String(unit.value).padStart(2, "0")}

@@ -20,7 +20,7 @@ export default function ScheduleSection() {
     <section
       id="schedule"
       ref={ref}
-      className="relative section-padding overflow-hidden w-full px-8 sm:px-6 lg:px-8"
+      className="relative section-padding overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
       }}
@@ -35,8 +35,8 @@ export default function ScheduleSection() {
         style={{ background: 'radial-gradient(circle, rgba(127, 231, 240, 0.06), transparent)', filter: 'blur(100px)' }}
       />
 
-      <div className="mx-auto w-full max-w-4xl relative z-10">
-        <div className="w-full flex flex-col items-center">
+      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
+        <div className="w-full max-w-4xl flex flex-col items-center">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -56,7 +56,7 @@ export default function ScheduleSection() {
           </motion.div>
 
           {/* Day tabs - bigger, bolder */}
-          <div className="flex justify-center gap-3 md:gap-4 w-full" style={{ marginTop: '3rem', marginBottom: '3rem' }}>
+          <div className="flex justify-center gap-4 w-full" style={{ marginTop: '3rem', marginBottom: '3rem' }}>
             {[
               { id: 1, label: 'Day 1', date: 'Sat, 30 Jan 2027', count: scheduleDay1.length },
               { id: 2, label: 'Day 2', date: 'Sun, 31 Jan 2027', count: scheduleDay2.length }
@@ -66,9 +66,9 @@ export default function ScheduleSection() {
                 <button
                   key={day.id}
                   onClick={() => setSelectedDay(day.id as 1 | 2)}
-                  className="cursor-pointer transition-all duration-300 rounded-2xl text-center flex-1 max-w-[160px] sm:max-w-none"
+                  className="cursor-pointer transition-all duration-300 rounded-2xl text-center"
                   style={{
-                    padding: '0.875rem 1.5rem',
+                    padding: '1rem 2.5rem',
                     fontFamily: 'var(--font-heading)',
                     background: isActive
                       ? 'linear-gradient(135deg, #F2C66D, #B0568F)'
@@ -83,8 +83,8 @@ export default function ScheduleSection() {
                     transform: isActive ? 'scale(1.05)' : 'scale(1)',
                   }}
                 >
-                  <span className="block text-base sm:text-lg font-bold">{day.label}</span>
-                  <span className="block text-[10px] sm:text-xs mt-1" style={{ opacity: 0.7 }}>
+                  <span className="block text-lg font-bold">{day.label}</span>
+                  <span className="block text-xs mt-1" style={{ opacity: 0.7 }}>
                     {day.date} · {day.count} Events
                   </span>
                 </button>
@@ -97,7 +97,7 @@ export default function ScheduleSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="w-full max-w-3xl mx-auto glass-card overflow-hidden group relative mb-8"
+            className="w-full glass-card overflow-hidden group relative mb-8"
             style={{ padding: '1.5rem' }}
           >
             <div className="flex items-start gap-3 mb-3">

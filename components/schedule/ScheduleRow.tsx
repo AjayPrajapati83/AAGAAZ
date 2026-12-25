@@ -11,7 +11,7 @@ function ScheduleRowComponent({ item }: { item: ScheduleItem }) {
   const tierStyle = item.level ? TIER_STYLES[item.level] : null;
 
   return (
-    <div className="glass-card group !rounded-xl max-w-3xl mx-auto">
+    <div className="glass-card group !rounded-xl">
       {/* Desktop Layout */}
       <div className="hidden sm:flex items-center gap-4 p-6" style={{ minHeight: '72px' }}>
         {/* Category icon - no background */}

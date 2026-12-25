@@ -76,7 +76,7 @@ export default function Navbar() {
                 className="h-10 w-10 opacity-70 group-hover:opacity-90 transition-opacity"
                 priority
               />
-              <span className="text-slate-300 group-hover:text-[#F2C66D] transition-colors text-sm sm:text-base font-semibold font-[family-name:var(--font-subheading)]">
+              <span className="text-slate-300 group-hover:text-[#F2C66D] transition-colors text-base font-semibold font-[family-name:var(--font-subheading)] hidden sm:block">
                 Lords Universal College
               </span>
             </button>
