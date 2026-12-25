@@ -38,7 +38,7 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
   const registrationUrl = event.formUrl || REGISTRATION_FORM_URL;
   const isRegistrationOpen = !!registrationUrl;
 
-  // Body scroll lock
+  // Body scroll lock and back button handling
   useEffect(() => {
     if (isOpen) {
       scrollPositionRef.current = window.pageYOffset || document.documentElement.scrollTop;
@@ -57,9 +57,11 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       // Trigger animation
       setTimeout(() => setIsVisible(true), 10);
       
-      // Handle back button
+      // Handle back button - just close the modal, don't scroll
       const handlePopState = (e: PopStateEvent) => {
-        handleClose();
+        e.preventDefault();
+        setIsVisible(false);
+        setTimeout(() => onClose(), 200);
       };
       
       window.addEventListener('popstate', handlePopState);
@@ -75,7 +77,7 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
         window.scrollTo(0, scrollPositionRef.current);
       };
     }
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   // Close on Escape
   useEffect(() => {
@@ -92,13 +94,13 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
-    
-    // Remove the history entry if it exists
-    if (window.history.state?.modalOpen) {
-      window.history.back();
-    }
-    
-    setTimeout(() => onClose(), 200);
+    setTimeout(() => {
+      onClose();
+      // Remove the modal history entry without navigating
+      if (window.history.state?.modalOpen) {
+        window.history.go(-1);
+      }
+    }, 200);
   };
 
   const handleRegister = () => {
