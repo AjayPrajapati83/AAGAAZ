@@ -51,15 +51,15 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       document.body.style.overflow = 'hidden';
       document.body.style.width = '100%';
       
-      // Push a state to history when modal opens
-      window.history.pushState({ modalOpen: true }, '');
+      // Push a dummy state to history when modal opens
+      window.history.pushState({ modalOpen: true }, '', window.location.href);
       
       // Trigger animation
       setTimeout(() => setIsVisible(true), 10);
       
-      // Handle back button - just close the modal, don't scroll
-      const handlePopState = (e: PopStateEvent) => {
-        e.preventDefault();
+      // Handle back button - just close the modal
+      const handlePopState = () => {
+        // Just close the modal, stay on the page
         setIsVisible(false);
         setTimeout(() => onClose(), 200);
       };
@@ -68,6 +68,12 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
       
       return () => {
         window.removeEventListener('popstate', handlePopState);
+        
+        // Clean up the history entry if modal is still open
+        if (window.history.state?.modalOpen) {
+          window.history.back();
+        }
+        
         document.body.style.position = '';
         document.body.style.top = '';
         document.body.style.left = '';
@@ -94,12 +100,12 @@ export default function EventModal({ event, isOpen, onClose, isDesktop }: EventM
 
   const handleClose = () => {
     setIsVisible(false);
+    
+    // Push forward to cancel out the history entry
+    window.history.pushState({ modalOpen: false }, '', window.location.href);
+    
     setTimeout(() => {
       onClose();
-      // Remove the modal history entry without navigating
-      if (window.history.state?.modalOpen) {
-        window.history.go(-1);
-      }
     }, 200);
   };
 
