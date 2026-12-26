@@ -323,6 +323,7 @@ export const events: Event[] = [
     day: 1,
     icon: "🪖",
     description: "Squad up in BGMI and be the last team standing.",
+    formUrl: "https://forms.gle/U8hhvQYgrr6FzejW7",
     rules: [
       "Each team must consist of a maximum of 4 players (Squad format).",
       "General rules and point system will follow the official BGMI rules.",
