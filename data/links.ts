@@ -1,4 +1,4 @@
-export const REGISTRATION_FORM_URL = "https://forms.gle/N3zSedbj3z67xtNX8"; // Paste Google Form link here
+export const REGISTRATION_FORM_URL = "https://forms.gle/TaGnBJV3SrNmVtMH6"; // Paste Google Form link here
 export const INSTAGRAM_URL = "https://instagram.com/luc_aagaaz";
 export const EMAIL = "aagaazlordsdg@universal.edu.in";
 export const WEBSITE_URL = "http://lordsuniversal.edu.in";
