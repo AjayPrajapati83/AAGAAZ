@@ -14,6 +14,8 @@ export default function AboutCollege() {
       className="relative section-padding overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
+        paddingLeft: '20px',
+        paddingRight: '20px',
       }}
     >
       {/* Ambient glows */}
@@ -27,10 +29,10 @@ export default function AboutCollege() {
       />
 
       {/* Bulletproof Centering Wrapper */}
-      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
+      <div className="w-full flex flex-col items-center justify-center relative z-10">
         
         {/* Inner Constraints */}
-        <div className="w-full max-w-5xl flex flex-col items-center">
+        <div className="w-full max-w-5xl mx-auto flex flex-col items-center">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -50,7 +52,7 @@ export default function AboutCollege() {
           </motion.div>
 
           <div 
-            className="w-full grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14"
+            className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 lg:gap-14"
             style={{ marginTop: '4rem' }}
           >
             {/* Vision */}
@@ -67,7 +69,7 @@ export default function AboutCollege() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#7FE7F0]/10 via-[#241A5A]/20 to-transparent pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
               <div className="flex flex-col flex-grow relative z-10 box-border" style={{ padding: '3rem' }}>
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5" style={{ marginBottom: '2.5rem' }}>
+                <div className="flex flex-row items-center gap-4" style={{ marginBottom: '2.5rem' }}>
                   <div 
                     className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-transform duration-500 flex-shrink-0"
                     style={{ background: 'linear-gradient(135deg, rgba(127, 231, 240, 0.15), rgba(127, 231, 240, 0.05))', border: '1px solid rgba(127, 231, 240, 0.25)' }}
@@ -104,7 +106,7 @@ export default function AboutCollege() {
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#F2C66D]/10 via-[#241A5A]/20 to-transparent pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
 
               <div className="flex flex-col flex-grow relative z-10 box-border" style={{ padding: '3rem' }}>
-                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5" style={{ marginBottom: '2.5rem' }}>
+                <div className="flex flex-row items-center gap-4" style={{ marginBottom: '2.5rem' }}>
                   <div 
                     className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg transform group-hover:scale-105 transition-transform duration-500 flex-shrink-0"
                     style={{ background: 'linear-gradient(135deg, rgba(242, 198, 109, 0.15), rgba(242, 198, 109, 0.05))', border: '1px solid rgba(242, 198, 109, 0.25)' }}

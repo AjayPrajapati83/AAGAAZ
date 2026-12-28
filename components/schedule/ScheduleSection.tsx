@@ -23,6 +23,8 @@ export default function ScheduleSection() {
       className="relative section-padding overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
+        paddingLeft: '20px',
+        paddingRight: '20px',
       }}
     >
       {/* Ambient glows */}
@@ -35,8 +37,8 @@ export default function ScheduleSection() {
         style={{ background: 'radial-gradient(circle, rgba(127, 231, 240, 0.06), transparent)', filter: 'blur(100px)' }}
       />
 
-      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
-        <div className="w-full max-w-4xl flex flex-col items-center">
+      <div className="w-full flex flex-col items-center justify-center relative z-10">
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center">
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}

@@ -40,18 +40,10 @@ export default function EventsSection() {
 
   const handleCardClick = (slug: string) => {
     setOpenEventSlug(slug);
-    // Update URL
-    const url = new URL(window.location.href);
-    url.searchParams.set("event", slug);
-    window.history.pushState({}, "", url);
   };
 
   const handleCloseModal = () => {
     setOpenEventSlug(null);
-    // Clear URL param
-    const url = new URL(window.location.href);
-    url.searchParams.delete("event");
-    window.history.pushState({}, "", url);
   };
 
   return (
@@ -61,6 +53,8 @@ export default function EventsSection() {
       className="relative section-padding overflow-hidden"
       style={{
         background: 'linear-gradient(180deg, var(--color-purple) 0%, rgba(16, 12, 46, 0.95) 30%, var(--color-purple) 100%)',
+        paddingLeft: '20px',
+        paddingRight: '20px',
       }}
     >
       {/* Ambient glows */}
@@ -73,8 +67,8 @@ export default function EventsSection() {
         style={{ background: 'radial-gradient(circle, rgba(212,168,67,0.06), transparent)', filter: 'blur(100px)' }}
       />
 
-      <div className="w-full flex flex-col items-center justify-center relative z-10 px-4 sm:px-6">
-        <div className="w-full max-w-7xl flex flex-col items-center">
+      <div className="w-full flex flex-col items-center justify-center relative z-10">
+        <div className="w-full max-w-7xl mx-auto flex flex-col items-center">
           {/* Header */}
           <div className="w-full">
             <motion.div
