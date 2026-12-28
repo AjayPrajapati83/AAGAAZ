@@ -95,7 +95,7 @@ export default function EventsSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex justify-center gap-3 md:gap-4 mb-12"
+              className="flex justify-center gap-2 md:gap-4 mb-12"
             >
               {(["FLAGSHIP", "II", "I"] as LevelTab[]).map((level) => {
                 const count = level === "FLAGSHIP" ? levelCounts.FLAGSHIP : level === "II" ? levelCounts["Level II"] : levelCounts["Level I"];
@@ -106,11 +106,10 @@ export default function EventsSection() {
                   <button
                     key={level}
                     onClick={() => setSelectedLevel(level)}
-                    className="cursor-pointer transition-all duration-300 rounded-2xl whitespace-nowrap flex-shrink-0"
+                    className="cursor-pointer transition-all duration-300 rounded-xl md:rounded-2xl whitespace-nowrap flex-shrink-0 text-xs md:text-sm"
                     style={{
-                      padding: '0.625rem 1.25rem',
+                      padding: '0.5rem 0.875rem',
                       fontWeight: 700,
-                      fontSize: '0.8125rem',
                       fontFamily: 'var(--font-heading)',
                       letterSpacing: '0.03em',
                       background: isActive
