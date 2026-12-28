@@ -40,8 +40,8 @@ export default function AboutAagaaz() {
             transition={{ duration: 0.6 }}
             className="w-full mb-16"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#F2C66D] font-[family-name:var(--font-heading)] mb-6 text-center">
-              Mayanagari: A Magical World
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#F2C66D] font-[family-name:var(--font-heading)] mb-6 text-center md:whitespace-nowrap">
+              <span className="block md:inline">Mayanagari: </span><span className="block md:inline">A Magical World</span>
             </h2>
             <p className="text-[#7FE7F0] text-sm md:text-base tracking-[0.3em] uppercase mb-2 text-center">
               Where imagination meets reality
@@ -85,7 +85,7 @@ export default function AboutAagaaz() {
                     </p>
                   </div>
                 </div>
-                <div className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-justify font-light flex-grow space-y-6">
+                <div className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-left font-light flex-grow space-y-6">
                   <p>
                     <span className="text-[#F2C66D] font-bold text-xl md:text-2xl font-[family-name:var(--font-heading)]">
                       "AAGAAZ"
@@ -145,8 +145,8 @@ export default function AboutAagaaz() {
                     </p>
                   </div>
                 </div>
-                <div className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-justify font-light flex-grow space-y-6">
-                  <p className="text-[#F2C66D] text-xl md:text-2xl font-bold text-center italic font-[family-name:var(--font-subheading)]">
+                <div className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-left font-light flex-grow space-y-6">
+                  <p className="text-[#F2C66D] text-xl md:text-2xl font-bold text-left italic font-[family-name:var(--font-subheading)]">
                     WHAT IF REALITY WAS JUST THE BEGINNING?
                   </p>
 
@@ -171,7 +171,7 @@ export default function AboutAagaaz() {
                     boundaries, and discovering possibilities beyond the ordinary.
                   </p>
 
-                  <p className="text-[#F2C66D] text-lg md:text-xl font-semibold text-center italic font-[family-name:var(--font-subheading)]">
+                  <p className="text-[#F2C66D] text-lg md:text-xl font-semibold text-left italic font-[family-name:var(--font-subheading)]">
                     Different realms. Endless possibilities. One extraordinary world -
                     MAYANAGARI.
                   </p>

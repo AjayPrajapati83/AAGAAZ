@@ -82,7 +82,7 @@ export default function AboutCollege() {
                     </h3>
                   </div>
                 </div>
-                <p className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-justify font-light flex-grow">
+                <p className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-left font-light flex-grow">
                   To develop holistic, future-ready learners by fostering academic
                   excellence, innovation, and integrity, supported by experiential
                   learning and inclusive practices, enabling students to emerge as
@@ -119,7 +119,7 @@ export default function AboutCollege() {
                     </h3>
                   </div>
                 </div>
-                <p className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-justify font-light flex-grow">
+                <p className="text-[#F6F1FF]/90 leading-[1.8] text-[0.95rem] sm:text-base text-left font-light flex-grow">
                   Lords Universal Degree College is committed to providing quality,
                   learner-centric education that integrates academic excellence with
                   practical exposure and emerging technologies. The College fosters

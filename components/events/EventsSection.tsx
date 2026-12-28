@@ -90,7 +90,7 @@ export default function EventsSection() {
           </div>
 
           {/* Level Tabs */}
-          <div data-reveal className="w-full" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
+          <div data-reveal className="w-full px-5" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
