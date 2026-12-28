@@ -68,7 +68,7 @@ export default function EventsSection() {
       />
 
       <div className="w-full flex flex-col items-center justify-center relative z-10">
-        <div className="w-full max-w-7xl mx-auto flex flex-col items-center" style={{ paddingLeft: '24px', paddingRight: '24px' }}>
+        <div className="w-full max-w-7xl mx-auto flex flex-col items-center" style={{ paddingLeft: '20px', paddingRight: '20px' }}>
           {/* Header */}
           <div className="w-full">
             <motion.div
@@ -95,7 +95,7 @@ export default function EventsSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex justify-center gap-3 md:gap-4 mb-12 flex-wrap"
+              className="flex justify-center gap-3 md:gap-4 mb-12"
             >
               {(["FLAGSHIP", "II", "I"] as LevelTab[]).map((level) => {
                 const count = level === "FLAGSHIP" ? levelCounts.FLAGSHIP : level === "II" ? levelCounts["Level II"] : levelCounts["Level I"];
