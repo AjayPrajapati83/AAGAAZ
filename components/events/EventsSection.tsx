@@ -68,7 +68,7 @@ export default function EventsSection() {
       />
 
       <div className="w-full flex flex-col items-center justify-center relative z-10">
-        <div className="w-full max-w-7xl mx-auto flex flex-col items-center">
+        <div className="w-full max-w-7xl mx-auto flex flex-col items-center" style={{ paddingLeft: '20px', paddingRight: '20px' }}>
           {/* Header */}
           <div className="w-full">
             <motion.div
@@ -90,7 +90,7 @@ export default function EventsSection() {
           </div>
 
           {/* Level Tabs */}
-          <div data-reveal className="w-full" style={{ marginTop: '6rem', marginBottom: '8rem', paddingLeft: '20px', paddingRight: '20px' }}>
+          <div data-reveal className="w-full" style={{ marginTop: '6rem', marginBottom: '8rem' }}>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
